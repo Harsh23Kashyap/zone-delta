@@ -1,0 +1,14 @@
+{
+  "PROTOCOL.md": "b007c9972ceac4ab314594f867ffe095ac59dd71916f20129ce952f22ebf1fa2",
+  "data/queries.json": "2d522946bef2ab97873116fa7be7127ceca8f82cc667bea76c1914e36be0b14b",
+  "data/snapshots.json": "6c8027b23340fae560bc950ec3d8a11cfb8a8381093650e4550a1039bc7ce5e3",
+  "environment/ACQUISITION.json": "4206a6348123c239f2adb1b5b41c3a88e79cd324a3091c2d3a21cddb3042e8a3",
+  "environment/CONTROLS.json": "0cdd32f76241eba7da31c1d4ac162c1c45faa36a1adbe7e5944e95c23f0d78cc",
+  "environment/GROOT_LICENSE.txt": "28a5c3a0938d1b763b48e5c75e69f1e6a7b1212ad7e16af4dffccc738e6a5cca",
+  "environment/native-build.patch": "b730837f690cfe8c4af4b0b0b35b0025160b67b2076dac721535de6068ef0d59",
+  "study/analyze.py": "9e52e7ac40147e935db7144441d77b0a44df034c7ecfe4e4795683bf56fda6af",
+  "study/controls.py": "7b17d0aca89d80c537117798ea39bd2e3b259372d05a1ae5dabf2f931b3e7f64",
+  "study/model.py": "0a29c75651be0987409627cbfc356b7a6d223c258129b24e087db5f498e41963",
+  "study/native.py": "ccb00b2a28c1f27846f0f89e93cb5ddcb09bcf25a467a81c6e61a74549e158f5",
+  "study/run.py": "07ade359479a6bde040d5fd1583287e59f6d6bc317bafcd6cb4f2d0b6b54f254"
+}

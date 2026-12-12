@@ -1,0 +1,198 @@
+[
+  {
+    "name": "exact",
+    "expected": true,
+    "native": {
+      "good": true,
+      "violations": [],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "reference": {
+      "answer": "192.0.2.10",
+      "good": true,
+      "trace": [
+        {
+          "query": "api.app.example.test.",
+          "match": "exact",
+          "owner": "api.app.example.test.",
+          "type": "A",
+          "value": "192.0.2.10"
+        }
+      ],
+      "dependencies": [
+        "exists:api.app.example.test.",
+        "exists:app.example.test.",
+        "exists:example.test.",
+        "record:*.api.app.example.test.",
+        "record:*.app.example.test.",
+        "record:*.example.test.",
+        "record:api.app.example.test."
+      ]
+    }
+  },
+  {
+    "name": "wildcard",
+    "expected": true,
+    "native": {
+      "good": true,
+      "violations": [],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "reference": {
+      "answer": "192.0.2.10",
+      "good": true,
+      "trace": [
+        {
+          "query": "api.app.example.test.",
+          "match": "wildcard",
+          "owner": "*.app.example.test.",
+          "type": "A",
+          "value": "192.0.2.10"
+        }
+      ],
+      "dependencies": [
+        "exists:api.app.example.test.",
+        "exists:app.example.test.",
+        "exists:example.test.",
+        "record:*.api.app.example.test.",
+        "record:*.app.example.test.",
+        "record:*.example.test.",
+        "record:api.app.example.test."
+      ]
+    }
+  },
+  {
+    "name": "empty_nonterminal",
+    "expected": false,
+    "native": {
+      "good": false,
+      "violations": [
+        {
+          "Expected": "192.0.2.10",
+          "Mismatches": [
+            {
+              "Found": "",
+              "Nameserver": "ns.example.test.",
+              "Query": "api.app.example.test."
+            }
+          ],
+          "Property": "Response Value"
+        }
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "reference": {
+      "answer": null,
+      "good": false,
+      "trace": [
+        {
+          "query": "api.app.example.test.",
+          "match": "empty_nonterminal",
+          "owner": "api.app.example.test."
+        }
+      ],
+      "dependencies": [
+        "exists:api.app.example.test.",
+        "exists:app.example.test.",
+        "exists:example.test.",
+        "record:*.api.app.example.test.",
+        "record:*.app.example.test.",
+        "record:*.example.test.",
+        "record:api.app.example.test."
+      ]
+    }
+  },
+  {
+    "name": "cname",
+    "expected": true,
+    "native": {
+      "good": true,
+      "violations": [],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "reference": {
+      "answer": "192.0.2.10",
+      "good": true,
+      "trace": [
+        {
+          "query": "front.example.test.",
+          "match": "exact",
+          "owner": "front.example.test.",
+          "type": "CNAME",
+          "value": "api.app.example.test."
+        },
+        {
+          "query": "api.app.example.test.",
+          "match": "exact",
+          "owner": "api.app.example.test.",
+          "type": "A",
+          "value": "192.0.2.10"
+        }
+      ],
+      "dependencies": [
+        "exists:api.app.example.test.",
+        "exists:app.example.test.",
+        "exists:example.test.",
+        "exists:front.example.test.",
+        "record:*.api.app.example.test.",
+        "record:*.app.example.test.",
+        "record:*.example.test.",
+        "record:*.front.example.test.",
+        "record:api.app.example.test.",
+        "record:front.example.test."
+      ]
+    }
+  },
+  {
+    "name": "missing",
+    "expected": false,
+    "native": {
+      "good": false,
+      "violations": [
+        {
+          "Expected": "192.0.2.10",
+          "Mismatches": [
+            {
+              "Found": "",
+              "Nameserver": "ns.example.test.",
+              "Query": "~{ }.example.test."
+            }
+          ],
+          "Property": "Response Value"
+        }
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    "reference": {
+      "answer": null,
+      "good": false,
+      "trace": [
+        {
+          "query": "api.app.example.test.",
+          "match": "nxdomain",
+          "closest_encloser": "example.test.",
+          "wildcard_checked": "*.example.test."
+        }
+      ],
+      "dependencies": [
+        "exists:api.app.example.test.",
+        "exists:app.example.test.",
+        "exists:example.test.",
+        "record:*.api.app.example.test.",
+        "record:*.app.example.test.",
+        "record:*.example.test.",
+        "record:api.app.example.test."
+      ]
+    }
+  }
+]
