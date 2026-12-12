@@ -1,0 +1,49 @@
+{
+  "original_paper": {
+    "url": "https://web.cs.ucla.edu/~varghese/research/grootsigcomm2020.pdf",
+    "pages": 19,
+    "layout_lines": 1322,
+    "read_to_eof": true
+  },
+  "updated_paper": {
+    "url": "https://sivakesava1.github.io/assets/pdf/sigcomm20_groot.pdf",
+    "pages": 19,
+    "layout_lines": 1220,
+    "read_to_eof": true
+  },
+  "groot_commit": "c6943a08596c6f308b381dd6a68c3b279cbd2edc",
+  "concurrentqueue_commit": "0b410f5edfaec41d4e65509b46c2d3b719c13fe4",
+  "docopt_commit": "05d507da0d153faff381f44968833ebffdc03447",
+  "files": {
+    "groot.pdf": "0170af0014efae17072f13568daaae4db5b9247f095a2d845da3a6abee8d6acd",
+    "groot-updated.pdf": "631dbce811e17b054ac25dba4e7130fbe1b5ec2b2e080ff3e60218c7edba19ba",
+    "dependency-install.log": "d777700ca2cafc0072c73b3985064522548360d48a7cc349a50bf429ed793d41",
+    "dependency-install-supported.log": "9dd69db0d5e89344e17357683985bf714773303becdf991dff9462458c04b90e",
+    "first-native-configure.log": "94b541b9ccb8e76353ac157a29ad297d37112e19ba6f05c65416c215b41de45c",
+    "native-configure.log": "bcb92ed8c1b5ed6abcbae9973d673b7385965244b1128061d20ca4b3366b020b",
+    "native-build.log": "ac9417bc74c8b1dd1f5aef139b7c4a8413450394fd9544405624681a875a25de",
+    "native-configure-2.log": "271525c4a68c2381354e1846fc410bc49571e9cb298481bc66dd9d648b42bf5d",
+    "native-build-2.log": "8ae6511b84f94e8c999023179eeeae05f32bd06f5663ac1c823ae6f0a7756677",
+    "native-build-3.log": "308eb5491ab58dbaa79cad3416618cedf555f115b81cb1661bf650dcd124e598",
+    "native-build-4.log": "b4e984d3a15ac63f63696310cb72730a5a742e576267b8537a5dd14212db724d",
+    "native-help.txt": "92dd15a9589d26ad7bd8d06c169cb11380758c98fa256690ceb3a0f05ccf7958"
+  },
+  "binary_sha256": "4a3cb935cb81211ab57ab146b021f8a1dedb40ac5e1a815588be38ab59d458b9",
+  "compatibility": [
+    "Removed hardcoded home vcpkg toolchain from3CMakefiles",
+    "Use installed namespaced nlohmann_json target and docopt target",
+    "docopt include uses its configured include path",
+    "Atomic counter .load() only in log formatting; no DNS/EC/property semantic change"
+  ],
+  "first_failures": [
+    "Homebrew has no docopt formula; official source built under private prefix",
+    "Original CMake missing home/vcpkg toolchain",
+    "First compatibility script accidentally duplicated target namespace; fixed separately",
+    "Current fmt cannot format atomic directly; log argument now .load()",
+    "Docopt include path mismatch; fixed to configured header name"
+  ],
+  "warnings": [
+    "Original nonvirtual abstract Task destructor compiler warning retained; not altered."
+  ],
+  "no_study_run_yet": true
+}

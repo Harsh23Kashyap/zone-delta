@@ -1,0 +1,11 @@
+# GRoot reading and research connection
+
+Kakarla, Beckett, Arzani, Millstein and Varghese, SIGCOMM2020, DOI10.1145/3387514.3405871. The original19-page paper (1322layoutlines) and authors' corrected19-page version (1220lines) were both read through all references and appendices A/B. Source hashes, build records and pins are in `environment/ACQUISITION.json`. The README and CLI/build configuration were read; this is not a claim to have read every upstream file.
+
+The corrected version explicitly models empty non-terminals with type N, requires prefix closure of zone records, and uses actual wildcard matching in the rank's final component. A naive CNAME reachability graph does not capture those negative-lookup dependencies. The correction is prior author work, not a discovery of this project.
+
+The verifier generates query equivalence classes from a label graph, then symbolically executes them. Its strong-equivalence theorem compares DNS answers modulo synthesized records; the appendix's well-formedness assumptions matter. The linear-time EC theorem excludes DNAME. Caching, server failures and global correctness outside supplied zones are not covered. Snapshot rather than incremental verification is an explicit limitation in section8.
+
+The proposed extension is a read-set invalidation certificate for a deliberately restricted A/CNAME/wildcard fragment. Compare full native GRoot checks against exact-owner invalidation, conventional reverse-CNAME invalidation and lookup certificates that include positive/negative records and node existence. The certificate is a standard dependency-invalidation idea applied to DNS; no new general algorithm or full-DNS theorem is claimed. A finite authored census can check whether it safely avoids some fixed-query rechecks, not whether it accelerates GRoot's global EC verification on production data.
+
+Native GRoot is built from the pinned current source, with build-target/header and logging-only compatibility adjustments. The original source remains unchanged. First dependency/configure/compile failures and the nonvirtual-destructor warning are retained. The application's role will be a change-review desk with inspectable lookup dependencies and exports, rather than a claim of live network validation.
