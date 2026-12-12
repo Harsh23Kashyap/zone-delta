@@ -1,0 +1,42 @@
+{
+  "snapshots": 256,
+  "native_jobs": 2048,
+  "transitions": 1024,
+  "transition_query_opportunities": 8192,
+  "changed_status": 1632,
+  "unchanged_status": 6560,
+  "selectors": {
+    "full": {
+      "selected": 8192,
+      "skipped": 0,
+      "stale_reuse": 0,
+      "false_clear": 0,
+      "stale_alarm": 0
+    },
+    "exact_owner": {
+      "selected": 768,
+      "skipped": 7424,
+      "stale_reuse": 1120,
+      "false_clear": 560,
+      "stale_alarm": 560
+    },
+    "reverse_cname": {
+      "selected": 1024,
+      "skipped": 7168,
+      "stale_reuse": 960,
+      "false_clear": 480,
+      "stale_alarm": 480
+    },
+    "certificate": {
+      "selected": 3792,
+      "skipped": 4400,
+      "stale_reuse": 0,
+      "false_clear": 0,
+      "stale_alarm": 0
+    }
+  },
+  "bookkeeping": {
+    "certificate_keys": 60416,
+    "changed_keys": 17408
+  }
+}

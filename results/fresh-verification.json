@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "native_jobs": 2048,
+  "normalized_property_outputs_equal": true,
+  "byte_identical_full_rows": true,
+  "scope": "Same pinned nativebinary/runner; log order/timestamps notrequired equal."
+}
