@@ -1,1 +1,258 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="A native DNS verification study and interactive desk for reviewing cached query checks after a zone change."><title>Zone Delta — Harsh Kashyap</title><link rel="stylesheet" href="style.css"></head><body><a class="skip" href="#desk">Skip to change desk</a><header><a class="brand" href="#">Zone Delta <span aria-hidden="true">↳</span></a><nav aria-label="Main"><a href="#desk">Review an edit</a><a href="#results">All the changes</a><button id="theme">Dark theme</button></nav></header><main><section class="opening"><p class="eyebrow">An independent DNS verification study · Harsh Kashyap</p><h1>Small edit.<br><em>Different answer.</em></h1><div class="intro"><p class="lead">Adding a child record can stop a wildcard answer. A CNAME index alone misses that dependency. What should a cached verification result remember?</p><p class="finding"><strong>4,400 checks reused.<br>0 stale outcomes.</strong>A dependency certificate matches full native rechecking in this finite study. It selects more work than the simpler, incomplete indexes.</p></div><a class="jump" href="#desk">Follow the wildcard example ↓</a><p class="scope">256 authored snapshots · 2,048 native GRoot jobs · eight fixed queries. Query-selection savings are not a measured verifier speedup.</p></section><section id="desk" tabindex="-1"><p class="eyebrow">01 / One edit, traced both ways</p><h2>Should this check run again?</h2><p>The default edit creates an empty non-terminal. The answer changes even though the queried record does not.</p><p id="load" role="status">Loading saved native checks…</p><button id="retry" hidden>Retry saved checks</button><div id="app" hidden><div class="controls"><label>Before snapshot<select id="snapshot"></select></label><label>Service query<select id="query"></select></label><label>Invalidation policy<select id="policy"><option value="certificate">Lookup certificate</option><option value="reverse_cname">Reverse-CNAME index</option><option value="exact_owner">Exact changed owner</option><option value="full">Full recheck</option></select></label></div><fieldset class="edit-types"><legend>Toggle one record</legend><button data-bit="0">API address</button><button data-bit="1">Portal address</button><button data-bit="2">Descendant address</button><button data-bit="3">Wildcard address</button></fieldset><div class="change-line"><p id="change-description"></p><code id="record-diff"></code></div><div class="pair"><article><p class="eyebrow">Before the edit</p><h3 id="before-verdict"></h3><div id="before-trace"></div></article><article><p class="eyebrow">After the edit</p><h3 id="after-verdict"></h3><div id="after-trace"></div></article></div><p class="small">The trace is the independently checked restricted reference model; the passing/failing status comes from the saved native GRoot job. No verifier runs in this browser.</p><div class="playback"><button id="previous">Previous step</button><button id="next">Next step</button><button id="play">Play lookup</button><label>Trace step<input id="step" aria-label="Trace step" type="range" min="0" value="0"></label><output id="step-label" aria-live="polite"></output></div><div class="decision"><div><p class="eyebrow">Cached static check</p><h3 id="decision-title"></h3><p id="decision-text"></p></div><div><h3>Certificate intersection</h3><ul id="keys"></ul><p id="cache-status" role="status"></p></div></div><details><summary>All four policies on this edit</summary><div id="policy-table"></div></details><details><summary>Exact dependency certificate and authored input</summary><pre id="record"></pre></details><div class="note-row"><div><h3>Your change-review note</h3><p id="note-preview"></p><p class="small">Personal notes stay separate from the native result and are saved in this browser only.</p></div><div class="actions"><button id="edit">Edit note</button><button id="undo" disabled>Undo note change</button><button id="export" class="primary">Export change review</button></div></div><p id="notice" role="status"></p></div></section><section id="results"><p class="eyebrow">02 / The complete authored census</p><h2>Fewer checks only helps<br>if the old result still holds.</h2><p>Each policy faces the same 1,024 changes and 8,192 query opportunities. Full native rechecking is the correctness control. A stale reuse is a skipped query whose status changed.</p><div id="aggregate"></div><details><summary>What was counted, and what was not</summary><p>There are 1,632 changed and 6,560 unchanged outcomes. A false clear reuses an old passing result after the new snapshot fails; a stale alarm retains a failure after the new snapshot passes. These are verification-result cache decisions, not DNS resolver cache behavior.</p><p>The certificate includes positive and negative record lookups and ancestor existence. Counts include 60,416 certificate-key memberships and 17,408 changed-key memberships across opportunities. This bookkeeping and construction of zone deltas have costs. No isolated-policy timing or global equivalence-class speedup was measured.</p><p>All 2,048 unique native snapshot/query jobs were freshly repeated with identical records. The independent checker reconstructs all eight-query outcomes and every selector decision without importing the primary study code. The fresh native run uses the same executable, not a separate GRoot implementation.</p></details><details><summary>Limits and next experiment</summary><p>Authored single-zone A/CNAME/wildcard states. No alias edits, alias cycles, DNAME, delegation, multiple zones, DNSSEC, resolver timing or live network tests. The workload contains eight fixed service queries; it does not establish incremental verification of all possible DNS queries.</p><p>The candidate uses a standard dependency-invalidation idea. A useful next experiment would execute it inside an incremental engine, measure matched end-to-end cost and extend the workload to delegation and DNAME. That work is unrun.</p></details><details><summary>Paper, implementation and preserved evidence</summary><p>Related work: Kakarla, Beckett, Arzani, Millstein and Varghese, <a href="https://doi.org/10.1145/3387514.3405871">GRoot: Proactive Verification of DNS Configurations</a>, SIGCOMM 2020. The <a href="https://sivakesava1.github.io/assets/pdf/sigcomm20_groot.pdf">corrected 19-page paper</a> already models empty non-terminals; this project does not claim that correction as a discovery.</p><p><a href="https://github.com/dns-groot/groot">Original MIT-licensed GRoot</a>; <a href="https://github.com/Harsh23Kashyap/zone-delta">this study's frozen inputs, native outputs, build compatibility patch and checks</a>. Original source is unchanged; build-target/header adjustments and a logging conversion are recorded separately. First setup failures and compiler warnings are preserved. Independent study, no author endorsement.</p></details></section></main><footer>Zone Delta · Harsh Kashyap <a href="#">Back to top ↑</a></footer><dialog id="dialog" aria-labelledby="dialog-title"><form id="note-form"><h2 id="dialog-title">Review this change</h2><label>Your note<textarea id="note" rows="5" maxlength="4000"></textarea></label><p>This does not alter the native result or any DNS configuration.</p><div class="actions"><button id="cancel" type="button">Cancel</button><button class="primary" type="submit">Save note</button></div></form></dialog><script type="module" src="app.js"></script></body></html>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A native DNS verification study and interactive desk for reviewing cached query checks after a zone change."
+    />
+    <title>Zone Delta — Harsh Kashyap</title>
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2040%2040%22%3E%3Crect%20width%3D%2240%22%20height%3D%2240%22%20rx%3D%226%22%20fill%3D%22%23f3f0e5%22%2F%3E%3Cpath%20d%3D%22M9%209h9v9H9zm13%2013h9v9h-9zM13%2018v8h9m-4-4%204%204-4%204%22%20fill%3D%22none%22%20stroke%3D%22%23203c35%22%20stroke-width%3D%222%22%2F%3E%3C%2Fsvg%3E"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <a class="skip" href="#desk">Skip to change desk</a>
+    <header>
+      <a class="brand" href="#">Zone Delta <span aria-hidden="true">↳</span></a>
+      <nav aria-label="Main">
+        <a href="#desk">Review an edit</a><a href="#results">All the changes</a
+        ><button id="theme" aria-pressed="false">Dark theme</button>
+      </nav>
+    </header>
+    <main>
+      <section class="opening">
+        <p class="eyebrow">
+          An independent DNS verification study · Harsh Kashyap
+        </p>
+        <h1>Small edit.<br /><em>Different answer.</em></h1>
+        <div class="intro">
+          <p class="lead">
+            Adding a child record can stop a wildcard answer. A CNAME index
+            alone misses that dependency. What should a cached verification
+            result remember?
+          </p>
+          <p class="finding">
+            <strong>4,400 checks reused.<br />0 stale outcomes.</strong>A
+            dependency certificate matches full native rechecking in this finite
+            study. It selects more work than the simpler, incomplete indexes.
+          </p>
+        </div>
+        <a class="jump" href="#desk">Follow the wildcard example ↓</a>
+        <p class="scope">
+          256 authored snapshots · 2,048 native GRoot jobs · eight fixed
+          queries. Query-selection savings are not a measured verifier speedup.
+        </p>
+      </section>
+      <section id="desk" tabindex="-1">
+        <p class="eyebrow">01 / One edit, traced both ways</p>
+        <h2>Should this check run again?</h2>
+        <p>
+          The default edit creates an empty non-terminal. The answer changes
+          even though the queried record does not.
+        </p>
+        <p id="load" role="status">Loading saved native checks…</p>
+        <button id="retry" hidden>Retry saved checks</button>
+        <div id="app" hidden>
+          <div class="controls">
+            <label>Before snapshot<select id="snapshot"></select></label
+            ><label>Service query<select id="query"></select></label
+            ><label
+              >Invalidation policy<select id="policy">
+                <option value="certificate">Lookup certificate</option>
+                <option value="reverse_cname">Reverse-CNAME index</option>
+                <option value="exact_owner">Exact changed owner</option>
+                <option value="full">Full recheck</option>
+              </select></label
+            >
+          </div>
+          <fieldset class="edit-types">
+            <legend>Toggle one record</legend>
+            <button data-bit="0">API address</button
+            ><button data-bit="1">Portal address</button
+            ><button data-bit="2">Descendant address</button
+            ><button data-bit="3">Wildcard address</button>
+          </fieldset>
+          <div class="change-line">
+            <p id="change-description"></p>
+            <code id="record-diff"></code>
+          </div>
+          <div class="pair">
+            <article>
+              <p class="eyebrow">Before the edit</p>
+              <h3 id="before-verdict"></h3>
+              <div id="before-trace"></div>
+            </article>
+            <article>
+              <p class="eyebrow">After the edit</p>
+              <h3 id="after-verdict"></h3>
+              <div id="after-trace"></div>
+            </article>
+          </div>
+          <p class="small">
+            The trace is the independently checked restricted reference model;
+            the passing/failing status comes from the saved native GRoot job. No
+            verifier runs in this browser.
+          </p>
+          <div class="playback">
+            <button id="previous">Previous step</button
+            ><button id="next">Next step</button
+            ><button id="play">Play lookup</button
+            ><label
+              >Trace step<input
+                id="step"
+                aria-label="Trace step"
+                type="range"
+                min="0"
+                value="0" /></label
+            ><output id="step-label" aria-live="polite"></output>
+          </div>
+          <div class="decision">
+            <div>
+              <p class="eyebrow">Cached static check</p>
+              <h3 id="decision-title"></h3>
+              <p id="decision-text"></p>
+            </div>
+            <div>
+              <h3>Certificate intersection</h3>
+              <ul id="keys"></ul>
+              <p id="cache-status" role="status"></p>
+            </div>
+          </div>
+          <details>
+            <summary>All four policies on this edit</summary>
+            <div
+              id="policy-table"
+              role="region"
+              tabindex="0"
+              aria-label="Exact edit policy values"
+            ></div>
+          </details>
+          <details>
+            <summary>Exact dependency certificate and authored input</summary>
+            <pre
+              id="record"
+              role="region"
+              tabindex="0"
+              aria-label="Exact change evidence"
+            ></pre>
+          </details>
+          <div class="note-row">
+            <div>
+              <h3>Your change-review note</h3>
+              <p id="note-preview"></p>
+              <p class="small">
+                Personal notes stay separate from the native result and are
+                saved in this browser only.
+              </p>
+            </div>
+            <div class="actions">
+              <button id="edit">Edit note</button
+              ><button id="undo" disabled>Undo note change</button
+              ><button id="export" class="primary">Export change review</button>
+            </div>
+          </div>
+          <p id="notice" role="status"></p>
+        </div>
+      </section>
+      <section id="results">
+        <p class="eyebrow">02 / The complete authored census</p>
+        <h2>Fewer checks only helps<br />if the old result still holds.</h2>
+        <p>
+          Each policy faces the same 1,024 changes and 8,192 query
+          opportunities. Full native rechecking is the correctness control. A
+          stale reuse is a skipped query whose status changed.
+        </p>
+        <div id="aggregate"></div>
+        <details>
+          <summary>What was counted, and what was not</summary>
+          <p>
+            There are 1,632 changed and 6,560 unchanged outcomes. A false clear
+            reuses an old passing result after the new snapshot fails; a stale
+            alarm retains a failure after the new snapshot passes. These are
+            verification-result cache decisions, not DNS resolver cache
+            behavior.
+          </p>
+          <p>
+            The certificate includes positive and negative record lookups and
+            ancestor existence. Counts include 60,416 certificate-key
+            memberships and 17,408 changed-key memberships across opportunities.
+            This bookkeeping and construction of zone deltas have costs. No
+            isolated-policy timing or global equivalence-class speedup was
+            measured.
+          </p>
+          <p>
+            All 2,048 unique native snapshot/query jobs were freshly repeated
+            with identical records. The independent checker reconstructs all
+            eight-query outcomes and every selector decision without importing
+            the primary study code. The fresh native run uses the same
+            executable, not a separate GRoot implementation.
+          </p>
+        </details>
+        <details>
+          <summary>Limits and next experiment</summary>
+          <p>
+            Authored single-zone A/CNAME/wildcard states. No alias edits, alias
+            cycles, DNAME, delegation, multiple zones, DNSSEC, resolver timing
+            or live network tests. The workload contains eight fixed service
+            queries; it does not establish incremental verification of all
+            possible DNS queries.
+          </p>
+          <p>
+            The candidate uses a standard dependency-invalidation idea. A useful
+            next experiment would execute it inside an incremental engine,
+            measure matched end-to-end cost and extend the workload to
+            delegation and DNAME. That work is unrun.
+          </p>
+        </details>
+        <details>
+          <summary>Paper, implementation and preserved evidence</summary>
+          <p>
+            Related work: Kakarla, Beckett, Arzani, Millstein and Varghese,
+            <a href="https://doi.org/10.1145/3387514.3405871"
+              >GRoot: Proactive Verification of DNS Configurations</a
+            >, SIGCOMM 2020. The
+            <a
+              href="https://sivakesava1.github.io/assets/pdf/sigcomm20_groot.pdf"
+              >corrected 19-page paper</a
+            >
+            already models empty non-terminals; this project does not claim that
+            correction as a discovery.
+          </p>
+          <p>
+            <a href="https://github.com/dns-groot/groot"
+              >Original MIT-licensed GRoot</a
+            >;
+            <a href="https://github.com/Harsh23Kashyap/zone-delta"
+              >this study's frozen inputs, native outputs, build compatibility
+              patch and checks</a
+            >. Original source is unchanged; build-target/header adjustments and
+            a logging conversion are recorded separately. First setup failures
+            and compiler warnings are preserved. Independent study, no author
+            endorsement.
+          </p>
+        </details>
+      </section>
+    </main>
+    <footer>Zone Delta · Harsh Kashyap <a href="#">Back to top ↑</a></footer>
+    <dialog id="dialog" aria-labelledby="dialog-title">
+      <form id="note-form">
+        <h2 id="dialog-title">Review this change</h2>
+        <label
+          >Your note<textarea id="note" rows="5" maxlength="4000"></textarea>
+        </label>
+        <p>This does not alter the native result or any DNS configuration.</p>
+        <p id="storage-status" role="status"></p>
+        <div class="actions">
+          <button id="cancel" type="button">Cancel</button
+          ><button class="primary" type="submit">Save note</button>
+        </div>
+      </form>
+    </dialog>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>
