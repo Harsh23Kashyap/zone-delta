@@ -504,3 +504,20 @@ button {
 #policy-table {
   overflow-x: auto;
 }
+
+@media (max-width: 400px) {
+  .controls label, .change-line, #change-description {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+  .controls label {
+    overflow: clip;
+    overflow-clip-margin: 4px;
+  }
+  .controls select {
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

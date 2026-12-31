@@ -348,9 +348,12 @@ function enableEvidence() {
   ))
     e.disabled = false;
 }
-async function load() {
+async function load(retrying = false) {
+  const retry = $("retry");
+  if (retrying && retry.getAttribute("aria-disabled") === "true") return;
+  if (retrying) retry.setAttribute("aria-disabled", "true");
   clearEvidence();
-  $("retry").hidden = true;
+  if (!retrying) retry.hidden = true;
   try {
     $("load").textContent = "Loading saved native checks…";
     const response = await fetch("evidence.json");
@@ -380,20 +383,23 @@ async function load() {
       }),
     );
     $("app").hidden = false;
-    $("retry").hidden = true;
     $("load").textContent =
       "256 saved snapshots · native GRoot results and independently checked lookup certificates";
     aggregates();
     render();
     enableEvidence();
+    if (document.activeElement === retry) $("query").focus({ preventScroll: true });
+    retry.hidden = true;
   } catch (e) {
     clearEvidence();
     $("retry").hidden = false;
     $("load").textContent =
       `Saved native checks could not load (${e.message}). No substitute results are shown.`;
+  } finally {
+    if (retrying) retry.removeAttribute("aria-disabled");
   }
 }
-$("retry").onclick = load;
+$("retry").onclick = () => load(true);
 document.querySelectorAll("[data-bit]").forEach(
   (b) =>
     (b.onclick = () => {
